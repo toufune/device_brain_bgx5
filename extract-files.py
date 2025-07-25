@@ -62,6 +62,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libinput_shim.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
+    'system_ext/priv-app/QtiTelephony/QtiTelephony.apk': blob_fixup()
+        .apktool_patch('telephony/0001-QtiTelephony-globally-set-RECEIVER_EXPORTED-for-regi.patch'),
     (
         'vendor/bin/poweropt-service',
         'vendor/lib64/libdpps.so',
