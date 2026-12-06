@@ -165,11 +165,11 @@
                 </custom-config>
                 <custom-config key="cit-amic1">
                     <channels>1</channels>
-                    <snd_device_name>amic1</snd_device_name>
+                    <snd_device_name>cit-amic1</snd_device_name>
                 </custom-config>
                 <custom-config key="cit-amic3">
                     <channels>1</channels>
-                    <snd_device_name>amic3</snd_device_name>
+                    <snd_device_name>cit-amic3</snd_device_name>
                 </custom-config>
                 <custom-config key="at-amic1">
                     <channels>1</channels>
@@ -763,18 +763,17 @@
             <quick_cal_time>0</quick_cal_time>
             <usecase>
                 <name>PAL_STREAM_LOW_LATENCY</name>
-                <priority>1</priority>
                 <custom-config key="cit-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>cit-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="cit-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>cit-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>at-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>at-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="mmi-speaker">
                     <snd_device_name>mmi-speaker</snd_device_name>
@@ -783,16 +782,16 @@
             <usecase>
                 <name>PAL_STREAM_COMPRESSED</name>
                 <custom-config key="cit-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>cit-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="cit-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>cit-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>at-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>at-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="mmi-speaker">
                     <snd_device_name>mmi-speaker</snd_device_name>
@@ -801,16 +800,16 @@
             <usecase>
                 <name>PAL_STREAM_PCM_OFFLOAD</name>
                 <custom-config key="cit-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>cit-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="cit-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>cit-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>at-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>at-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="mmi-speaker">
                     <snd_device_name>mmi-speaker</snd_device_name>
@@ -819,16 +818,16 @@
             <usecase>
                 <name>PAL_STREAM_DEEP_BUFFER</name>
                 <custom-config key="cit-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>cit-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="cit-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>cit-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-top">
-                    <snd_device_name>speaker-mono</snd_device_name>
+                    <snd_device_name>at-speaker-top</snd_device_name>
                 </custom-config>
                 <custom-config key="at-speaker-bot">
-                    <snd_device_name>speaker-mono-2</snd_device_name>
+                    <snd_device_name>at-speaker-bot</snd_device_name>
                 </custom-config>
                 <custom-config key="mmi-speaker">
                     <snd_device_name>mmi-speaker</snd_device_name>
@@ -1804,7 +1803,7 @@
                 <name>HOTWORD_VOICE_UI</name>
                 <param vendor_uuid="7038ddc8-30f2-11e6-b0ac-40a8f03d3f15" />
                 <param interface_plugin_lib="libhotword_intf.so" />
-                <param get_module_version="true" />
+                <param get_module_version="false" />
                 <param merge_first_stage_sound_models="false" />
                 <param capture_keyword="2000" />
                 <param client_capture_read_delay="2000" />

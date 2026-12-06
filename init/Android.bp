@@ -3,13 +3,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-cc_library_static {
-    name: "libinit_asteroids",
-    recovery_available: true,
-    shared_libs: ["libbase"],
-    srcs: ["init_asteroids.cpp"],
-}
-
 prebuilt_etc {
     name: "fstab.default",
     src: "fstab.default",
@@ -24,15 +17,15 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "init.asteroids.hw.rc",
-    src: "init.asteroids.hw.rc",
+    name: "init.bgx5.hw.rc",
+    src: "init.bgx5.hw.rc",
     sub_dir: "init",
     device_specific: true,
 }
 
 prebuilt_etc {
-    name: "init.asteroids.rc",
-    src: "init.asteroids.rc",
+    name: "init.bgx5.rc",
+    src: "init.bgx5.rc",
     sub_dir: "init",
     device_specific: true,
 }
@@ -59,9 +52,9 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "ueventd.asteroids.rc",
+    name: "ueventd.bgx5.rc",
     filename: "ueventd.rc",
-    src: "ueventd.asteroids.rc",
+    src: "ueventd.bgx5.rc",
     device_specific: true,
 }
 
@@ -70,12 +63,6 @@ prebuilt_etc {
     filename: "ueventd.rc",
     src: "ueventd.qcom.rc",
     vendor: true,
-}
-
-sh_binary {
-    name: "init.asteroids.nfc.sh",
-    src: "init.asteroids.nfc.sh",
-    device_specific: true,
 }
 
 sh_binary {

@@ -62,6 +62,10 @@
 
 import /vendor/etc/init/hw/init.qti.kernel.rc
 
+# add STTestTool LOVELACE-510 @{
+import /vendor/etc/init/hw/stnfc_nt.rc
+# @}
+
 on early-init
     write /proc/sys/kernel/printk_devkmsg ratelimited
     export MEMTAG_OPTIONS off
@@ -84,6 +88,13 @@ on fs
     restorecon_recursive /mnt/vendor/persist
     mkdir /mnt/vendor/persist/secnvm 0770 system system
     mkdir /mnt/vendor/persist/data 0700 system system
+    # ifdef NT_EDIT
+    # Nothing/parse persist/haptic/cali_data to proc/haptic/f0/ARCA-214
+    chmod 0771 /mnt/vendor/persist/haptic
+    chown system system /mnt/vendor/persist/haptic
+    chmod 0771 /mnt/vendor/persist/haptic/cali_data
+    chown system system /mnt/vendor/persist/haptic/cali_data
+    # endif /* NT_EDIT */
 
 on post-fs
     #Execute virtualization manager
@@ -99,6 +110,17 @@ on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
     # Enable WLAN cold boot calibration
     write /sys/kernel/cnss/fs_ready 1
+# MaoRuiQian add for new_feature #LOVELACE-485
+# add goodix smartpa-climax source code for calibration on user version @{
+    chown audio audio /sys/bus/i2c/devices/13-0034/reg
+    chown audio audio /sys/bus/i2c/devices/13-0034/rw
+    chown audio audio /sys/bus/i2c/devices/13-0035/reg
+    chown audio audio /sys/bus/i2c/devices/13-0035/rw
+    chmod 0660 /sys/bus/i2c/devices/13-0034/reg
+    chmod 0660 /sys/bus/i2c/devices/13-0034/rw
+    chmod 0660 /sys/bus/i2c/devices/13-0035/reg
+    chmod 0660 /sys/bus/i2c/devices/13-0035/rw
+# @}
 
 on early-boot
     verity_update_state
@@ -120,11 +142,66 @@ on boot
     chown system /sys/devices/system/cpu/hyp_core_ctl/enable
     chown system /sys/devices/system/cpu/hyp_core_ctl/hcc_min_freq
 
+    #ifdef ODM_EDIT
+    #/*/ add for fingerprint function / LOVELACE-454*/
+    chmod 660 /dev/goodix_fp
+    chown system system /dev/goodix_fp
+    chmod 660 /sys/panel_feature/fp_status
+    chown system system /sys/panel_feature/fp_status
+    mkdir data/vendor/fpdump 770 system system
+    restorecon /data/vendor/fpdump
+    #endif ODM_EDIT
+
+    # ifdef ODM_EDIT
+    # parse persist/haptic/cali_data to proc/haptic/f0
+    chmod 0666 proc/haptic/f0
+    chown system system proc/haptic/f0
+    # endif /* ODM_EDIT */
+
+    #ifdef ODM_EDIT
+    #/*/ Modify the FOD node permissions / LOVELACE-529*/
+    chmod 0660 /proc/touchpanel/fod_mode
+    chown system system /proc/touchpanel/fod_mode
+    #endif ODM_EDIT
+
+    chmod 0660 /proc/touchpanel/TP_charger_flags
+    chown system system /proc/touchpanel/TP_charger_flags
+    chmod 0660 /proc/touchpanel/diff_mode
+    chmod 0660 /proc/touchpanel/diff_data
+    chown system system /proc/touchpanel/diff_mode
+    chown system system /proc/touchpanel/diff_data
+
+    # Add for LOVELACE-742/964 by bruce.han 2025.6.8
+    # Modify the permission @{
+    chmod 0666 /proc/touchpanel/gesture_mode
+    chmod 0666 /proc/touchpanel/gesture_code
+    # @}
+
+# Add for LOVELACE-742/964 by bruce.han 2025.6.8
+# Update device node when prop changed @{
+on property:persist.sys.single_touch.enable=*
+    write /proc/touchpanel/gesture_mode ${persist.sys.single_touch.enable}
+# @}
+
+on property:sys.system_server.start_count=1
+    write /sys/devices/virtual/BYD/BYD_reserve_kernel_log/boot_stage_systemserver 1
+
 on property:vendor.display.lcd_density=560
    setprop dalvik.vm.heapgrowthlimit 256m
 
 on property:vendor.display.lcd_density=640
    setprop dalvik.vm.heapgrowthlimit 512m
+
+on property:sys.boot_completed=1
+    start ft_diag
+    # gengchenyu add for new_feature #LOVELACE-401
+    # add for RUNIN exit WIFI FTM Mode @{
+    chmod 0666 /sys/module/qca_cld3_qca6750/parameters/con_mode
+    # @}
+    # Add for LOVELACE-742/964 by bruce.han 2025.6.8
+    # Set single_touch state when boot completed @{
+    write /proc/touchpanel/gesture_mode ${persist.sys.single_touch.enable}
+    # @}
 
 on init && property:ro.boot.mode=charger
     wait_for_prop vendor.all.modules.ready 1
@@ -178,14 +255,17 @@ on property:sys.shutdown.requested=*
     write /sys/kernel/qcom_rproc/shutdown_in_progress 1
     stop vendor.per_proxy
 
-on property:vold.decrypt=trigger_restart_framework
-   start vendor.cnss_diag
+# Modify by Eric.Chen@BSP / disable cnss_diag by default / LOVELACE-2853 @{
+#on property:vold.decrypt=trigger_restart_framework
+#   start vendor.cnss_diag
 
 service vendor.cnss_diag /system/vendor/bin/cnss_diag -q -f -t HELIUM
    class main
    user system
    group system wifi inet sdcard_rw media_rw diag
    oneshot
+   disabled
+# @}
 
 on early-boot && property:persist.vendor.pcie.boot_option=*
     write /sys/bus/platform/devices/1c00000.qcom,pcie/debug/boot_option ${persist.vendor.pcie.boot_option}
@@ -202,3 +282,17 @@ service fan_control_turn_off /vendor/bin/fan_service 0
     user root
     disabled
     oneshot
+
+# wangqiaojun add for ft_diag @{
+service ft_diag /vendor/bin/ft_diag
+   class main
+   user root
+   group system
+# @}
+
+# LiuXiaohua add for touch /LOVELACE-2983  @{
+on property:sys.touch.edge_mode.enable=*
+    write /proc/touchpanel/edge_mode ${sys.touch.edge_mode.enable}
+on property:sys.touch.pocket_mode=*
+    write /proc/touchpanel/pocket_mode ${sys.touch.pocket_mode}
+# @}

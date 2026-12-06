@@ -4,10 +4,10 @@
 //
 
 cc_library_shared {
-    name: "sensors.asteroids",
+    name: "sensors.bgx5",
     defaults: ["hidl_defaults"],
-    init_rc: ["sensors.asteroids.rc"],
-    required: ["asteroids_hals.conf"],
+    init_rc: ["sensors.bgx5.rc"],
+    required: ["bgx5_hals.conf"],
     srcs: [
         "Sensor.cpp",
         "SensorsSubHal.cpp",
@@ -30,13 +30,13 @@ cc_library_shared {
         "android.hardware.sensors@2.X-multihal",
     ],
     cflags: [
-        "-DLOG_TAG=\"sensors.asteroids\"",
+        "-DLOG_TAG=\"sensors.bgx5\"",
     ],
     device_specific: true,
 }
 
 prebuilt_etc {
-    name: "asteroids_hals.conf",
+    name: "bgx5_hals.conf",
     filename: "hals.conf",
     src: "hals.conf",
     sub_dir: "sensors",

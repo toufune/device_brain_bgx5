@@ -404,6 +404,11 @@ subsystem mem_buf_vm
 /dev/st54spi_gpio         0660   system     system
 /dev/stsafe320_gpio       0660   system     system
 
+# ifdef ODM_EDIT
+# add eSE permissions / LOVELACE-431
+/dev/st54spi              0660   secure_element     secure_element
+# endif ODM_EDIT
+
 # UIO devices
 /dev/uio0                 0660   system     system
 /dev/uio1                 0660   system     system
@@ -620,4 +625,3 @@ subsystem mem_buf_vm
 
 #power_state device node
 /dev/power_state           0660   system      system
-

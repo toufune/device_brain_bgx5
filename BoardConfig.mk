@@ -3,12 +3,14 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/nothing/asteroids
+DEVICE_PATH := device/brain/bgx5
+KERNEL_PATH := $(DEVICE_PATH)-kernel
 
 BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 include build/make/target/board/BoardConfigMainlineCommon.mk
-include vendor/nothing/asteroids/BoardConfigVendor.mk
+include vendor/brain/bgx5/BoardConfigVendor.mk
 
 # A/B
 AB_OTA_UPDATER := true
@@ -30,7 +32,6 @@ AB_OTA_PARTITIONS += \
     vendor
 
 # API
-BOARD_API_LEVEL_PROP_OVERRIDE := 34
 BOARD_SHIPPING_API_LEVEL := 34
 
 # AVB
@@ -97,6 +98,8 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 # DTBO
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 TARGET_NEEDS_DTBOIMAGE := true
+BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
 
 # Display
 TARGET_SCREEN_DENSITY := 420
@@ -119,7 +122,8 @@ BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
     androidboot.load_modules_parallel=true \
     androidboot.memcg=1 \
-    androidboot.usbcontroller=a600000.dwc3
+    androidboot.usbcontroller=a600000.dwc3 \
+    androidboot.selinux=permissive
 
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image.gz
@@ -127,25 +131,38 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
-TARGET_KERNEL_SOURCE := kernel/nothing/sm7635
-TARGET_KERNEL_CONFIG := \
+# Kill lineage kernel build task while preserving kernel
+TARGET_NO_KERNEL_OVERRIDE := true
+LOCAL_KERNEL := $(KERNEL_PATH)/kernel
+TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/kernel
+PRODUCT_COPY_FILES += \
+	$(LOCAL_KERNEL):kernel
+
+TARGET_KERNEL_SOURCE := $(KERNEL_PATH)/kernel-headers
+#TARGET_KERNEL_SOURCE := kernel/brain/sm7635
+#TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/pineapple_perf.config \
-    vendor/asteroids_perf.config
-TARGET_MERGE_DTBS_WILDCARD := *volcano*
+    vendor/bgx5_perf.config
+#TARGET_MERGE_DTBS_WILDCARD := *volcano*
 
 # Kernel Modules
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.system_dlkm))
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
+#BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(DEVICE_PATH)/modules.blocklist
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor_dlkm))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor_boot))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
 
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/nothing/sm7635-modules
-TARGET_KERNEL_EXT_MODULES := \
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(KERNEL_PATH)/vendor_dlkm/,$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules) \
+    $(call find-copy-subdir-files,*,$(KERNEL_PATH)/vendor_ramdisk/,$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/modules) \
+    $(call find-copy-subdir-files,*,$(KERNEL_PATH)/system_dlkm/,$(TARGET_COPY_OUT_SYSTEM_DLKM)/lib/modules/6.1.138-android14-11-g0c3d559bcd85-ab14529422)
+
+#TARGET_KERNEL_EXT_MODULE_ROOT := kernel/brain/sm7635-modules
+#TARGET_KERNEL_EXT_MODULES := \
     noth/fingerprint \
     noth/touchscreen \
     qcom/opensource/mm-drivers/hw_fence \
@@ -171,6 +188,9 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/wlan/platform \
     qcom/opensource/wlan/qcacld-3.0/.qca6750 \
     qcom/opensource/bt-kernel
+
+# OTA assert
+TARGET_OTA_ASSERT_DEVICE := BGX5,NaturalAIPhone
 
 # Partitions
 ifneq ($(PRODUCT_RO_FILE_SYSTEM), erofs)
@@ -222,12 +242,12 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-    $(DEVICE_PATH)/vintf/framework_matrix_nothing.xml \
+    $(DEVICE_PATH)/vintf/framework_matrix_brain.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE += $(DEVICE_PATH)/vintf/framework_manifest.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 
-ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/manifest_asteroids.xml
+ODM_MANIFEST_FILES += $(DEVICE_PATH)/vintf/manifest_bgx5.xml
 ODM_MANIFEST_SKUS := JPN
 ODM_MANIFEST_JPN_FILES := $(DEVICE_PATH)/vintf/manifest_JPN.xml
 

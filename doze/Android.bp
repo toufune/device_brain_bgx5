@@ -1,5 +1,5 @@
 android_app {
-    name: "NothingDoze",
+    name: "BrainDoze",
     defaults: ["SettingsLibDefaults"],
 
     srcs: ["src/**/*.kt"],

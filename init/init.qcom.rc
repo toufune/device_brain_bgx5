@@ -885,6 +885,12 @@ on charger
     write /sys/bus/platform/devices/1d84000.ufshc/clkgate_enable 1
     setprop persist.sys.usb.config mass_storage
     start qcom-post-boot
+    start vendor.charge-default-poweroff
+
+service vendor.charge-default-poweroff /vendor/bin/hw/vendor.byd.hardware.charge-service
+    class core
+    group system
+    disabled
 
 #add poweroffhandler
 service poweroffhandler /system/vendor/bin/poweroffhandler
@@ -943,3 +949,9 @@ on property:vendor.opengles.version=*
 #Set gpu available frequencies property
 on property:vendor.gpu.available_frequencies=*
     setprop ro.vendor.gpu.available_frequencies ${vendor.gpu.available_frequencies}
+
+# Add for LOVELACE-1441 by yangjianxiong 2025.6.25
+on property:sys.udfps.brightness=1
+    write /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/backlight/panel0-backlight/brightness 1852
+    setprop sys.udfps.brightness 0
+# @}

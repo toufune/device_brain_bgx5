@@ -39,7 +39,7 @@
         </receiver>
 
         <service android:name=".DozeService"
-                 android:permission="NothingDozeService"
+                 android:permission="BrainDozeService"
                  android:exported="true">
         </service>
 

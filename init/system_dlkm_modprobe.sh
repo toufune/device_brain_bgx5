@@ -1,4 +1,9 @@
 #! /vendor/bin/sh
+#=============================================================================
+# Copyright (c) 2022 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#=============================================================================
 
 SYSTEM_DLKM_DIR="/system_dlkm/lib/modules"
 VENDOR_DLKM_DIR="/vendor_dlkm/lib/modules"

@@ -1,5 +1,5 @@
 cc_library_shared {
-    name: "libqtivibratoreffect.nothing_sm7635-richtap",
+    name: "libqtivibratoreffect.brain_sm7635-richtap",
     header_libs: [
         "libqtivibratoreffect_headers",
     ],
