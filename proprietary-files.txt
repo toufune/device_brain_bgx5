@@ -221,6 +221,9 @@ vendor/lib64/vendor.qti.hardware.AGMIPC@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.pal@1.0-impl.so
 
 # Biometrics
+vendor/bin/hw/vendor.byd.hardware.biometrics.fingerprint-service
+vendor/etc/init/vendor.byd.hardware.biometrics.fingerprint-service.rc
+vendor/etc/vintf/manifest/vendor.byd.hardware.biometrics.fingerprint-service.xml
 vendor/firmware/goodixfp64.b00
 vendor/firmware/goodixfp64.b01
 vendor/firmware/goodixfp64.b02
@@ -638,6 +641,8 @@ vendor/lib64/libcom.qti.chinodeutils.so
 vendor/lib64/libcommonchiutils.so
 vendor/lib64/libdepthcomputation.so
 vendor/lib64/libhdr10plus.so
+vendor/lib64/libhme.so
+vendor/lib64/libiccprofile.so
 vendor/lib64/libipebpsstriping.so
 vendor/lib64/libipebpsstriping170.so
 vendor/lib64/libipebpsstriping480.so
@@ -655,6 +660,7 @@ vendor/lib64/libopencv3a.so
 vendor/lib64/libos.so
 vendor/lib64/libqshcamera.so
 vendor/lib64/libspectre.so
+vendor/lib64/libswregistrationalgo.so
 vendor/lib64/libsynx.so
 vendor/lib64/libtfestriping.so
 vendor/lib64/libthreadutils.so
