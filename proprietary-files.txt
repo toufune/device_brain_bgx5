@@ -877,6 +877,19 @@ vendor/lib64/libvmfilexfer.so
 # eUICC
 product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED
 
+# Felica
+product/etc/felica/common.cfg
+product/etc/felica/mfm.cfg
+product/etc/felica/mfs.cfg
+product/etc/sysconfig/com.felicanetworks.client.powersave.xml
+product/etc/sysconfig/com.felicanetworks.main.powersave.xml
+product/etc/sysconfig/com.felicanetworks.setting.powersave.xml
+product/etc/sysconfig/com.felicanetworks.webplugin.powersave.xml
+system/priv-app/MobileFeliCaClient/MobileFeliCaClient.apk
+system/priv-app/MobileFeliCaMenuMainApp/MobileFeliCaMenuMainApp.apk
+system/priv-app/MobileFeliCaSettingApp/MobileFeliCaSettingApp.apk
+system/priv-app/MobileFeliCaWebPluginBoot/MobileFeliCaWebPluginBoot.apk
+
 # GPS
 vendor/bin/edgnss-daemon
 vendor/bin/engine-service
@@ -1130,13 +1143,23 @@ vendor/lib64/vendor.qti.memory.pasrmanager@1.0.so
 vendor/lib64/vendor.qti.memory.pasrmanager@1.1.so
 
 # NFC
+vendor/bin/hw/android.hardware.nfc-service-st
+vendor/etc/init/nfc-service-st.rc
+vendor/etc/libnfc-hal-st-st54j-felica.conf
+vendor/etc/libnfc-hal-st-st54j.conf
+vendor/etc/libnfc-hal-st.conf
+vendor/etc/libnfc-nci-felica.conf
+vendor/etc/libnfc-nci.conf
 vendor/etc/st21nfc_conf_base.txt
 vendor/etc/st21nfc_conf_pro.txt
 vendor/etc/st54j_conf.txt
 vendor/etc/st54j_conf_felica.txt
+vendor/firmware/st21nfc_fw.bin
 vendor/firmware/st21nfc_fw7.bin
 vendor/firmware/st54j_fw.bin
 vendor/firmware/st54j_fw_felica.bin
+vendor/lib64/libstfactory-vendor.so
+vendor/lib64/nfc_nci.st21nfc.st.so
 
 # PD
 vendor/bin/pd-mapper
