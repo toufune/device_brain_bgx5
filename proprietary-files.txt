@@ -885,10 +885,10 @@ product/etc/sysconfig/com.felicanetworks.client.powersave.xml
 product/etc/sysconfig/com.felicanetworks.main.powersave.xml
 product/etc/sysconfig/com.felicanetworks.setting.powersave.xml
 product/etc/sysconfig/com.felicanetworks.webplugin.powersave.xml
-system/priv-app/MobileFeliCaClient/MobileFeliCaClient.apk
-system/priv-app/MobileFeliCaMenuMainApp/MobileFeliCaMenuMainApp.apk
-system/priv-app/MobileFeliCaSettingApp/MobileFeliCaSettingApp.apk
-system/priv-app/MobileFeliCaWebPluginBoot/MobileFeliCaWebPluginBoot.apk
+system/priv-app/MobileFeliCaClient/MobileFeliCaClient.apk;PRESIGNED
+system/priv-app/MobileFeliCaMenuMainApp/MobileFeliCaMenuMainApp.apk;PRESIGNED;SKIPAPKCHECKS
+system/priv-app/MobileFeliCaSettingApp/MobileFeliCaSettingApp.apk;PRESIGNED
+system/priv-app/MobileFeliCaWebPluginBoot/MobileFeliCaWebPluginBoot.apk;PRESIGNED
 
 # GPS
 vendor/bin/edgnss-daemon
